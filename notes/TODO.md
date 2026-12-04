@@ -19,8 +19,9 @@ Items to close before anything is published (see `AGENTS.md`).
       evaluation jobs (2026-12-03).
 - [x] **Independent presentation**: course, class and school references removed from the repository and its history;
       the paper keeps its author byline (2026-12-03).
-- [ ] **Manuscript**: `paper/Extract_or_Abstain-James_Thomas-v2.docx` is the current version. Decide on the
-      source format going forward (LaTeX for a venue? `paper/template/nips2015.docx` is the Word template used).
+- [ ] **Manuscript**: moving to LaTeX on Overleaf; `paper/latex/` holds the conversion of the `.docx` (2026-12-03).
+      Upload it to Overleaf, check that it compiles and matches the `.docx`, then treat `paper/latex/` as the source.
+      Before making the repository public, decide whether the paper source goes public too (double-blind venues).
 - [ ] **Release model**: R25 checkpoint-129 (λ3, batch scaling, lr 3e-6, seed 0), chosen by its dev score
       (best of all runs), not its test score (2026-12-03). Back it up on a second drive. The other checkpoints are kept for now; the
       cleanup plan is in `models/LOCAL.md`.

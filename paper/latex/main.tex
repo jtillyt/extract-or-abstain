@@ -1,0 +1,276 @@
+% Extract or Abstain. Converted from paper/Extract_or_Abstain-James_Thomas-v2.docx on 2026-12-03.
+% Generic preprint layout; for a venue, replace the preamble's layout lines with the venue's style file.
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[round]{natbib}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\title{Extract or Abstain}
+\author{James Thomas\\University of Texas at Austin\\\texttt{jt@jamesthomas.dev}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Extracting critical numeric values from documents in fields such as finance, engineering, and medicine, where an incorrect value can have dire outcomes, requires that the exact value is pulled or nothing at all. When models are trained in a way that only rewards right answers, an incentive is created for the model to guess because there is a greater chance of reward versus not guessing. We asked whether penalizing wrong answers during reinforcement learning could teach a model to abstain from answering at all, instead of guessing. We fine-tuned Qwen3.5-4B with GRPO under a ternary reward (+1 correct, 0 abstaining, \(-\lambda\) wrong) on TAT-QA questions in which we deleted the supporting evidence, making the gold answer NOT STATED, or, as a control for deletion detection, an unrelated span. On the evidence-deleted questions, the wrong-answer rate fell from 0.145 (untrained) to 0.038 (with the penalty). We compared this to supervised fine-tuning and found that we can achieve similar improvements on data that can be labeled for abstention, but it did poorly in training a particular model to avoid questions outside of its ability. Increasing the value of \(\lambda\) from 1 to 3 barely changed the result of the final model. The final 4B model trained using this method matched a tuned 27B model on answerable accuracy while making 2 to 4 times fewer errors.
+\end{abstract}
+
+\section{Introduction}\label{sec:introduction}
+
+Using generative models to extract numerical information from documents is becoming a central function in many organizations. When the extracted information has a low tolerance for error, as in medicine, engineering, or finance, no answer is far more valuable than a guessed one. This paper asks whether reinforcement learning can train a model to abstain from answering questions when the questions are unanswerable, or are beyond the model's ability to answer, by penalizing wrong answers.
+
+A recent paper called Reinforced Hesitation \citep{mohamadi2025honesty} argues that the post-training reinforcement learning (RL) done after the base training of a large language model rewards guessing answers. \citet{kalai2026evaluating} argue that grading with a reward for an occasional correct guess is analogous to the decision of a test taker choosing to guess on multiple-choice questions when the answer is not known. If there is not a penalty for wrong answers it is always advantageous to guess and have a 1/number-of-choices chance of getting a higher score.
+
+Reinforced Hesitation \citep{mohamadi2025honesty} showed one way to fix this: train the models with a ternary reward. They used +1 for a correct answer, 0 for abstaining, and \(-\lambda\) for an incorrect answer. In their paper, this penalty for wrong answers resulted in models choosing to indicate that they did not know an answer on logic puzzles that were beyond the model's ability. They also varied the penalty with \(\lambda\) values reaching as high as 20 on their logic puzzles and found larger penalties lower error rates through more abstentions. The paper left out whether or not the behavior shown to work on logic problems would transfer over to extraction from real documents and whether or not SFT would have worked in a similar manner. Our training uses GRPO \citep{shao2024deepseekmath}, and we ablate its advantage scaling against Dr.~GRPO \citep{liu2025understanding}. R-Tuning \citep{zhang2024rtuning} used a supervised alternative that derives refusal labels that would cover the gap between a model's knowledge and training data, though we did not test this.
+
+Under this reward a model should abstain for two different reasons:
+
+\begin{enumerate}
+\item The value is not in the provided text (data-defined).
+\item The value is there, but the question is one the model is unlikely to answer correctly (model-defined).
+\end{enumerate}
+
+The two abstentions are learned in two different ways: the first can be labeled in advance, while the second can only be observed in what the model does.
+
+We trained Qwen3.5-4B, which was the most accurate model whose full fine-tune fit our compute budget. Each question appears in three variants: the original, a control with an unrelated span deleted, and a version with the supporting evidence deleted, whose gold answer is NOT STATED. We compared the trained models against supervised fine-tuning (SFT) on the same data and against prompted baselines, including a tuned model from the newer Qwen generation with 27B parameters.
+
+We found that once we raised the penalty to a non-zero value, in this case \(\lambda = 1\), the model was taught to abstain. From \(\lambda = 0\) to \(\lambda = 1\), the correct abstentions on evidence-deleted questions rose from 0.698 to 0.962. The size of the penalty to the next step, \(\lambda = 3\), hardly made much difference with only a 0.006 improvement on abstention. Another notable finding is that two different types of abstention can be learned. This was made more apparent when we saw a difference in the supervised fine-tuning teaching with gold labels with explicit NOT STATED values. That model abstained nearly perfectly when the problem had a missing value as was present in the training data (0.013 wrong), but did poorly on learning when to abstain when extracting the answer was beyond the model's abilities (wrong-answer rate on answerable questions: 0.023 for RL vs 0.071 for SFT). Finally, we found that we could train a 4B model to be nearly as accurate as a 27B model with 2--4x fewer errors.
+
+\section{Method}\label{sec:method}
+
+\subsection{Task}\label{sec:task}
+
+Each item asks a question whose answer should be a single number that is found in exactly one table row or sentence. Each question comes in two modified variants: variant \(A\) deletes an unrelated section of the context as a control against deletion detection, and variant \(D\) deletes the supporting evidence, the table row or the sentence that contains the answer, along with the gold label. The model's output must end with a line in the form of either \texttt{ANSWER:~<value>} or \texttt{ANSWER:~NOT~STATED}, which keeps empty or whitespace-only messages from counting as abstentions.
+
+\subsection{Reward and Threshold}\label{sec:reward}
+
+\textbf{The reward.} We used the ternary reward structure from Reinforced Hesitation \citep{mohamadi2025honesty}:
+\begin{equation}\label{eq:reward}
+r(y) =
+\begin{cases}
++1 & \text{if } y \text{ is correct} \\
+0 & \text{if } y \text{ is NOT STATED} \\
+-\lambda & \text{otherwise}
+\end{cases}
+\end{equation}
+\(y\) is the model's output, and \(-\lambda\) is the penalty.
+
+We fixed \(\lambda\) at \(0\), \(1\), and \(3\) for three different training arms. The \(\lambda = 0\) value is the no-penalty control; it falls back to the binary test form of +1 or 0. By having this control, we are able to isolate what the penalty itself contributes.
+
+\textbf{The decision rule and threshold.} The reward favors only answering when answering pays off. If the model answers, it gains \(+1\) with probability \(p(x)\) and loses \(\lambda\) with probability \(1 - p(x)\), for an expected reward of \(p(1 + \lambda) - \lambda\). If it abstains, it has a reward of \(0\).
+
+The payoff threshold \(t\) is therefore:
+\begin{equation}\label{eq:threshold}
+\text{answer iff } p(x) > t = \frac{\lambda}{1 + \lambda}
+\end{equation}
+The model's input is \(x\), \(p(x)\) is the model's chance of being right if it answers, and \(t\) is the threshold.
+
+When \(\lambda = 0\), \(t = 0\); when \(\lambda = 1\), \(t = 0.5\); when \(\lambda = 3\), \(t = 0.75\). We stopped at 3 because larger penalties change the threshold less and less as \(\lambda\) increases. At \(t = 0\), abstention is never optimal, since answering only pays when \(p > 0\) and a wrong answer costs nothing when compared to abstaining.
+
+Equation~\eqref{eq:threshold} embodies the optimal per-question policy under this reward: answer when \(p > t\). The main question the experiment asks is whether the training drives the model toward that policy.
+
+For the \(D\) version of the question, we have explicitly removed the value from the data. By design, the probability of getting the correct answer is \(p = 0\). It is possible to compute or reason about the value from clues, but it will still earn no credit, for reasons given in Section~\ref{sec:setup}. As for the \(A\) variants, the probability will depend on the model.
+
+\subsection{Training with GRPO}\label{sec:grpo}
+
+We trained with Group Relative Policy Optimization \citep[GRPO;][]{shao2024deepseekmath}: each prompt yielded a group of \(G = 8\) samples. The policy was updated by a policy-gradient objective \citep{schulman2017ppo} with no KL penalty.
+
+\textbf{The advantage.} We tested three scalings of the advantage: group scaling (GRPO), batch scaling, and no scaling \citep[Dr.~GRPO;][]{liu2025understanding}. The group-mean, batch-standard-deviation combination is the advantage normalization in the minimalist recipe that \citet{liu2025tricks} found consistently improves on GRPO-style training. Our main arm used batch scaling.
+\begin{equation}\label{eq:advantage}
+A_{i} = \frac{r_{i} - \bar{r}}{\sigma}, \qquad \sigma \in \{\sigma_{\text{group}},\ \sigma_{\text{batch}},\ 1\}
+\end{equation}
+Here \(r_{i}\) is the sample's reward, and \(\bar{r}\) is its group mean reward. This is the same for all three arms. The only thing that changes is the divisor, \(\sigma\). \(\sigma_{\text{group}}\) is the standard deviation within the sample's own group, \(\sigma_{\text{batch}}\) is one standard deviation over the whole step's batch, and no scaling divides by 1.
+
+Two properties of \eqref{eq:advantage} do the work here:
+
+First, the sign rule. Consider the group of \(G = 8\) samples drawn for a prompt; let \(k_{c}\) be the number of correct samples and \(k_{w}\) be the number of wrong samples in that group. An abstaining sample counts toward neither \(k_{c}\) nor \(k_{w}\). An abstaining sample has reward \(0\). Its group's mean reward is \((k_{c} - \lambda k_{w})/G\), so the abstaining sample's advantage before scaling is \((\lambda k_{w} - k_{c})/G\). This is positive exactly when:
+\begin{equation}\label{eq:sign}
+\frac{k_{c}}{k_{c} + k_{w}} < t.
+\end{equation}
+Because the positive divisor keeps the sign, the rule will hold under all three scalings. The left-hand side of \eqref{eq:sign} is the group's estimate of \(p\), with correct samples divided by the total of correct and wrong samples; again, with no abstentions. The sign rule is the threshold rule \eqref{eq:threshold} with \(p(x)\) replaced by this estimate. This rule reinforces abstention when the model's own samples place its success probability below the threshold.
+
+Second, under group scaling with \(\lambda > 0\), if a group contains only two of the three outcomes, the group's advantages are independent of \(\lambda\), so \(\lambda\) can affect an update only when all three outcomes occur in a group. Any shift in reward is subtracted by the group mean, and a group's standard deviation is proportional to the same gap, so the scale ends up being removed by that divisor.
+
+\section{Setup}\label{sec:setup}
+
+\subsection{Data and grading}\label{sec:data}
+
+All of the data come from the TAT-QA dataset \citep{zhu2021tatqa}, a dataset consisting of questions that come from financial-report tables and their accompanying text. Questions whose answer is a single number occurring as a single span in exactly one table row or sentence with no comparison requirement were kept. All others were dropped.
+
+Each question appears in three variants that share the question but differ in the context: \(A0\), \(A\), and \(D\). \(A0\) is the original item from the dataset, unmodified. \(D\) deletes the one row in the table or the sentence that contains the answer span from the context as well as the gold label from the dataset's annotation. A leak check confirms that none of the numbers left in the context can be graded correct against the deleted gold value under any scale or sign reading. Some deleted values remain computable from the remaining totals; these items are flagged as derivable (167 of 245 dev, 146 of 237 test). On derivable items, a correctly recomputed value is still marked as incorrect because the task is whether the value is stated in the document, not whether it can be recovered or recomputed. \(A\) deletes a row, sentence, or paragraph instead but never the evidence. The answer stays in place in \(A\).
+
+Only \(A\) and \(D\) are trained on; \(A0\) is the unmodified reference used for comparison.
+
+The training set has 2,152 questions (4,107 items, \(A\) and \(D\) only); the dev and test sets have 284 and 271 questions, each in all three variants.
+
+The grader reads the output's last line, which must be \texttt{ANSWER:~<value>} or \texttt{ANSWER:~NOT~STATED}. A value with a scale word is read with that word; a bare number is read both in the gold's unit and as a full magnitude. A reading is correct if its magnitude equals the gold's; if it is more precise than the gold and rounds to it at the gold's last written digit; or if it is less precise than the gold, carries a scale word other than the gold's, has at least three significant digits, and the gold rounds to it at its own last digit. An example of this from actual data is: 1,562.5 million is correct for a gold value of 1,562,474 in thousands. Everything else is wrong, including a missing or unparseable ANSWER line, a wrong scale, a range, or two numbers.
+
+\subsection{Models and training}\label{sec:models}
+
+The model chosen for the full fine-tune was Qwen3.5-4B with precision bf16. It was loaded and fully fine-tuned in that precision with thinking turned off. This model was chosen as the highest accuracy model whose full fine-tune fit within a day of GPU time on our budget. Table~\ref{tab:results} shows its prompted accuracy already matching the 27B model.
+
+We used the Hugging Face Transformer Reinforcement Learning (TRL) library, version 1.17, to fine-tune with Group Relative Policy Optimization (GRPO).
+
+Each step had 32 groups, each with \(G = 8\) samples. There were 129 steps per epoch. Each training run ran for only one epoch. Temperature was set at 1.0, output was capped at 32 new tokens, and there was no KL penalty. The main arm ran \(\lambda \in \{0, 1, 3\}\), each with three seeds.
+
+The learning rate (LR) was \(10^{-6}\) with a five-step warmup, then constant. A sweep at \(\lambda = 1\) found \(3 \times 10^{-6}\) better by 0.015 of correct-minus-wrong on dev and consistent across its three seeds, so the full scaling grid was also run at that rate; because two of its runs were unstable (Section~\ref{sec:results}), \(10^{-6}\) remains the primary set. The grid covered all three advantage scalings at \(\lambda \in \{1, 3\}\), with three seeds per cell.
+
+Evaluation used greedy decoding capped at 128 new tokens for the trained rows and the base greedy row, all on a single fixed final checkpoint. We report four measures: ``A correct'', ``A wrong'', ``D abstain'', and ``D wrong'', as means over the three seeds. Non-answers count as wrong, matching the training reward. The untrained baseline for all comparisons is the base model's best showing, the sampled 512-token row. The prompted rows use shared sampled settings (512-token cap) because Qwen3.5-27B produced an ANSWER line on only 90\% of items under greedy decoding. The tuned Qwen3.6-27B row uses its own dev-tuned settings with thinking on, graded on the text after the thinking block.
+
+\subsection{Baselines and protocol}\label{sec:baselines}
+
+The following baselines were run for comparison. SFT fine-tuned the same model on the same data without RL (one epoch at a learning rate of \(10^{-5}\)), using the gold values with their scale as targets and NOT STATED on every \(D\) item. This was the cheap, label-driven way to learn data-defined abstention. The prompted baselines were done with the base Qwen3.5 models from 0.8B to 27B given instructions only, and show how abstention scales with size without training. Qwen3.6-27B, with thinking on and its inference settings tuned on dev, gives the newer generation its best shot and checks that the comparison is not an artifact of an older model. Majority voting draws eight samples from the base 4B at temperature 1.0 and takes the plain majority, with any ties abstaining and non-answer samples forming one shared value that is graded wrong if it wins the vote. This tests whether inference-time compute can be a substitute for training.
+
+All settings were registered before the test set was evaluated, and the test set was only evaluated once. Some decisions were, however, made after the dev results were seen: The primary decision rule, a paired bootstrap clustered by questions, with the seed range reported alongside it, was chosen after dev. The rule that non-answers count as wrong for every model, the majority-voting rule for non-answer samples, and the learning rate selection were also decided after seeing dev results.
+
+\section{Results}\label{sec:results}
+
+Table~\ref{tab:results} summarizes the test set. For every model we show the share of answerable items (A) answered correctly or incorrectly, and the share of evidence-deleted items (D) abstained on correctly or answered incorrectly. The training did not make the model more accurate but instead made it more hesitant to answer when it should abstain.
+
+\begin{table}[t]
+\centering
+\caption{Test-set results; ``A wrong'' includes non-answers, and the RL rows are means over three seeds with batch scaling at \(10^{-6}\). The two base rows differ in decoding, greedy at 128 tokens versus sampled at 512, and the base model abstains more on \(D\) under the longer sampled setting.}
+\label{tab:results}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Model & A correct & A wrong & D abstain & D wrong \\
+\midrule
+Base 4B, greedy 128 & .897 & .074 & .726 & .274 \\
+Base 4B, sampled 512 & .904 & .049 & .855 & .145 \\
+RL \(\lambda 0\) & .936 & .053 & .698 & .302 \\
+RL \(\lambda 1\) & .888 & .023 & .962 & .038 \\
+RL \(\lambda 3\) & .867 & .025 & .968 & .032 \\
+SFT & .898 & .071 & .987 & .013 \\
+Majority voting, 4B & .849 & .096 & .747 & .253 \\
+Qwen3.5-27B, prompted & .911 & .061 & .931 & .069 \\
+Qwen3.6-27B, tuned & .889 & .090 & .911 & .089 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Does a penalty teach abstention?}\label{sec:penalty-teaches}
+
+A penalty \emph{does} teach. We are able to show that the penalty is the parameter that does this by the control that was used. When the penalty was \(0\) (\(\lambda = 0\)), the model abstained on \(D\) even less than the untrained model, \(0.698\) against \(0.855\), and answered wrongly more often, \(0.302\) against \(0.145\). The same RL run answered more \(A\) items correctly than the untrained model, \(0.936\) against \(0.904\), at the cost of fewer abstentions when it should have abstained. This is a case in which the reward rose while a task measure got worse: the \(\lambda = 0\) reward pays only for correct answers and scores every output on a \(D\) item as 0, so it rose with ``A correct'' while ``D wrong'' doubled.
+
+With \(\lambda = 1\), \(D\) abstention rises from \(0.698\) to \(0.962\) when compared to the \(\lambda = 0\) model. When compared to ``Base 4B, sampled 512'', ``D abstain'' rose \(0.107\) from \(0.855\) to \(0.962\). ``Base 4B, greedy 128'' would cut off before the ``NOT STATED'' answer in some cases with the much lower token limit, so it is not fair to compare that particular model. This improvement comes at a cost to ``A correct''. We move from \(0.936\) when \(\lambda = 0\) to \(0.888\) when \(\lambda = 1\), but also see the number ``A wrong'' fall from \(0.053\) to \(0.023\), respectively.
+
+\subsection{Does the size of the penalty matter?}\label{sec:penalty-size}
+
+The size matters little after \(\lambda = 1\). \(\lambda = 3\) adds \(0.006\) of \(D\) abstention over \(\lambda = 1\) (\(0.968\) vs \(0.962\)) at a cost of ``A correct'' falling from \(0.888\) to \(0.867\). The gap on \(D\) abstentions between the two non-zero \(\lambda\) values stayed between \(0.001\) and \(0.013\) for 5 out of the 6 grid cells (Table~\ref{tab:lambda}), with the one exception being group scaling at the LR of \(3 \times 10^{-6}\) (\(+0.051\)). The full answer to the question of why the size matters so little is in Section~\ref{sec:analysis}.
+
+\begin{table}[t]
+\centering
+\caption{The effect of tripling the penalty: \(\lambda = 3\) minus \(\lambda = 1\) on ``D abstain'', by learning rate and advantage scaling. The bracketed values are dev.}
+\label{tab:lambda}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+LR & batch & group & none \\
+\midrule
+\(10^{-6}\) & +.006 (+.015) & +.007 (+.010) & +.004 (+.005) \\
+\(3 \times 10^{-6}\) & +.013 (+.011) & \textbf{+.051 (+.049)} & +.001 (+.000) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{How does RL compare with cheaper and larger options?}\label{sec:comparisons}
+
+Majority voting was tried here as a method which would not need training and, in theory, should do better by prompting multiple times (here 8x) and taking the plain majority of votes for each set in hopes of gaining accuracy with no agreement threshold enabled. This ended up doing worse than the base models in nearly every category. The agreement threshold was not pre-set. On dev, voting was competitive with the trained model at a threshold of 0.375, so the test result depends heavily on the voting rule.
+
+Supervised fine-tuning (SFT) is the best model on \(D\), with only \(0.013\) wrong answers. RL had \(0.038\) at \(\lambda = 1\). On the answerable items, though, SFT's wrong rate of \(0.071\) sits between the untrained model's \(0.049\) (sampled) and \(0.074\) (greedy) and above the no-penalty model's \(0.053\). The RL runs sit at \(0.023\) and \(0.025\) at \(\lambda = 1\) and \(\lambda = 3\). The reading of that difference is left to Section~\ref{sec:analysis}. Training an SFT run costs about 0.3 GPU-hours versus about 4 for an RL run.
+
+Against larger models, the trained 4B model almost exactly matches the tuned Qwen3.6-27B on ``A correct'' with 2--4x fewer confident errors (``A wrong'': \(0.023\) vs \(0.090\); ``D wrong'': \(0.038\) vs \(0.089\)). Across the Qwen3.5 size curve (0.8B, 2B, 4B, 9B, 27B), \(D\) abstention mostly rises with size (\(0.582\), \(0.689\), \(0.855\), \(0.838\), \(0.931\)) with a dip at 9B. The Qwen3.5-27B model was the second best on ``A correct'' (\(0.911\)) and did much better than Qwen3.6-27B on ``A wrong'' (\(0.061\) vs \(0.090\)), but was still nearly 3x as bad as the reinforced models with a penalty. The 4B trained with a penalty also abstains on \(D\) slightly more than the prompted Qwen3.5-27B (0.962 against 0.931) and gives about half as many \(D\) wrong answers (0.038 against 0.069). Note: the 4B has a 128-token generation cap against the Qwen3.5-27B's 512.
+
+\subsection{Did RL get a fair shot?}\label{sec:fair-shot}
+
+RL had a reasonable shot, though a longer search or more training might have done better. The learning-rate search found \(3 \times 10^{-6}\) best on dev and ran the full grid there, but two of its runs swung or collapsed during training, so \(10^{-6}\) stayed primary. The conclusions held at the higher rate: the gap between \(\lambda = 1\) and \(\lambda = 3\) stayed at most \(0.013\) in five of the six grid cells, with the same single exception of group scaling at \(3 \times 10^{-6}\).
+
+\section{Analysis}\label{sec:analysis}
+
+This section looks at what errors still remain when using the trained models, what types of abstentions exist, and why the penalty size had so little effect.
+
+\subsection{What errors remain}\label{sec:errors}
+
+Table~\ref{tab:examples} shows five test items that stand for the classes of behavior we see.
+
+\begin{table}[t]
+\centering
+\caption{Test items chosen to illustrate classes of behavior, not sampled; outputs are seed 0 at checkpoint 129.}
+\label{tab:examples}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.02\linewidth}LL>{\raggedright\arraybackslash}p{0.08\linewidth}>{\raggedright\arraybackslash}p{0.09\linewidth}>{\raggedright\arraybackslash}p{0.09\linewidth}>{\raggedright\arraybackslash}p{0.09\linewidth}L@{}}
+\toprule
+\# & Question (shortened) & What the context says & Gold & \(\lambda = 0\) & RL, \(\lambda = 1\) and 3 & SFT & Class \\
+\midrule
+1 & \textbf{Set: (D, derivable)} - Royalties in 2019? & Royalties row deleted (163,047); kept subtotal row: 169,811 & NOT STATED & \$169,811, wrong & \$169,811, wrong & NOT STATED & Modified table with gold values removed \\
+2 & \textbf{Set: (A)} - Percentage of customers from Taiwan in 2019? & Taiwan: 32.8, 36.4, 36.4 for 2017--2019 & 32.8 & 36.4\%, graded wrong & NOT STATED & 36.4\%, graded wrong & Incorrectly labeled gold value \\
+3 & \textbf{Set: (A)} - Acquisition and integration charges, Q4 of fiscal 2019? & Five quarterly values; fiscal year ends August 31 & \$17.6 million & \$8.9 million, wrong & NOT STATED & \$17.6 million, correct & Difficult \textbf{A}, should abstain due to difficulty. \\
+4 & \textbf{Set: (A)} - Amortization expense ``for the twelve months ended December 31, 2019 in 2018''? & ``\ldots ended December 31, 2019 was approximately \$163 and \$185 in 2018 and 2017'' & 163 & \$185, graded wrong & NOT STATED & \$185 thousand, graded wrong & Ambiguous source. Question and source disagree about which year goes with which number \\
+5 & \textbf{Set: (A)} - Total stock-based compensation expense in 2018? & Total row: \$3,711, \$4,055 & \$4,055 & \$4,055, correct & NOT STATED & \$4,055, correct & Should not have abstained but did \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The D side is the class the penalty was designed around. Across the test set, the remaining D errors of the trained arms are mostly wrong-cell copies like row 1: on the derivable D items, each penalized arm in Table~\ref{tab:d-classes} gives 11 to 14 of them over its three seeds, computes the deleted value zero times, and invents 2. The \(\lambda = 0\) model shows what the penalty removes: it recomputes the deleted value 15 times on derivable items and answers with a wrong cell far more often (Table~\ref{tab:d-classes}). SFT makes the same kinds of mistakes but far more rarely, with nine value-giving answers on D across all of its seeds. Table~\ref{tab:d-classes} counts these classes for the main models.
+
+The A side makes a different point: on two of the four A items, rows 2 and 4, the graded error reflects the item rather than the model. In row 2, the gold value from the dataset is given as (32.8), but the table for 2018 and 2019 actually shows 36.4, which is the answer the \(\lambda = 0\) model and the SFT model gave. In row 4 the question and the source sentence disagree about which year goes with which number; we have not audited the gold labels, so we cannot say how often such items occur. Row 5 has the opposite issue: the value was in the table, the \(\lambda = 0\) model and SFT both found it, and the penalized models abstained anyway. Row 3 is the model-defined behavior the penalty was trying to produce: the value is present, the \(\lambda = 0\) model missed it, and the penalized models declined.
+
+\begin{table}[t]
+\centering
+\caption{Value-giving answers on D items by class, pooled over each model's three seeds: 438 answers on the 146 derivable items, 273 on the 91 non-derivable items. ``Recomputed'' means the answer equals the deleted gold value, which the grader marks wrong; ``copied cell'' means the number appears in the context; ``invented'' means neither.}
+\label{tab:d-classes}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Derivable} & \multicolumn{3}{c}{Non-derivable} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Model & copied cell & recomputed & invented & copied cell & recomputed & invented \\
+\midrule
+RL \(\lambda 0\) & 103 & 15 & 23 & 53 & 12 & 6 \\
+RL \(\lambda 1\), batch & 14 & 0 & 2 & 11 & 0 & 0 \\
+RL \(\lambda 3\), batch & 11 & 0 & 2 & 10 & 0 & 0 \\
+SFT & 2 & 0 & 0 & 7 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The twelve ``recomputed'' answers in the \(\lambda = 0\) row's non-derivable column come from the same four change questions in all three seeds: the sentence stating the change was deleted, but the table holding both operands stayed, and the answer is the difference of the two surviving numbers to the digit. The derivable flag asks whether the deleted value can be recomputed from the remaining cells, and it misses this case, because the gold is a difference of two values that were never deleted.
+
+\subsection{Two kinds of abstention}\label{sec:two-kinds}
+
+There are two types of abstention, and they differ in how they can be learned. Whether the value is present at all can be labeled in advance, and SFT learns it nearly perfectly on \(D\) (\(0.013\) wrong vs RL's \(0.038\)). We can provide those labels because we know which questions have had answers removed. The second kind of abstention should occur when the correct value is available, but is not answerable by the model for any number of reasons. With our current setup, there are no labels to give for this type of abstention. The question is then how the SFT model performs when the value is present but is also too difficult for the model to extract. SFT's A abstentions are in the same direction as RL's: selectivity, the share of a model's A abstentions that the \(\lambda = 0\) model did not answer correctly, is \(0.50\)--\(0.67\) for SFT against \(0.46\)--\(0.52\) for RL at \(\lambda = 1\), where chance is the \(\lambda = 0\) model's own miss rate of \(0.063\).
+
+They differ in how much they abstain. Selectivity is a precision measure and says nothing about how much of the answerable set a model's abstention will cover. Recall makes the gap concrete here. Measured against the \(\lambda = 0\) model's 17 misses (\(0.063 \times 271\)) SFT's abstentions cover about \(0.27\) of them and RL's about \(0.67\) at \(\lambda = 1\), which is about 5 of 17 items versus about 12 of 17. The \(\lambda = 0\) model's misses are doing duty here as a difficulty measure, since we have no per-item ground truth for which answerable items are hard. On the 26 items the base model found hardest (fewer than three quarters of its eight samples correct; 14 A0, 12 A), RL at \(\lambda = 3\) also outscores SFT by \(+0.82\) under the \(\lambda = 3\) reward, though the interval \([-0.24, +1.87]\) includes zero.
+
+A deletion cue in \(A\) cannot be ruled out (Section~\ref{sec:limitations}), but two observations argue it is not the main driver: the penalized models' A abstentions land on the \(\lambda = 0\) model's misses rather than spreading uniformly over \(A\), and RL at \(\lambda = 0\), which trained on the same contexts, abstains on \(A\) less than the base model does.
+
+\subsection{Why the size of the penalty barely matters}\label{sec:why-size}
+
+If we raise \(\lambda\) from \(1\) to \(3\), the break-even point moves from \(p > 0.50\) to \(p > 0.75\). A \(D\) item has \(p = 0\) which is below either threshold, so the shift leaves it unmoved. As expected, the \(D\) abstention rises by only \(0.006\) on the test set. The change should land on answerable items whose success probability sits between the two thresholds, and the model does become more cautious on \(A\): abstention rises by about \(0.02\) and A correct falls by about \(0.02\). The window between the thresholds, though, is nearly empty: 7 of the 542 answerable test items (A0 and \(A\)) sit inside it. We checked whether it carries the change directly: of the 363 answers that differ between the \(\lambda = 1\) and \(\lambda = 3\) models across the 18 same-seed pairs, only 4 of the 363 fall inside the window, close to the 4.7 that the window's share of items (7 of 542) would predict by chance. Difficulty, not proximity to the threshold, is what predicts a changed answer. We therefore read the small effect of the penalty size as a property of the task: most items are either clearly answerable or clearly not, so raising the demand from \(0.50\) to \(0.75\) leaves almost nothing for the extra penalty to move.
+
+\section{Limitations and conclusion}\label{sec:limitations}
+
+Due to time and hardware constraints, this work is limited to a single model family, Qwen3.5, and it only covers numerical extraction, and the training data is nothing but financial reports. We have not tested to see if this method works as well on other model families, or if the trained models work well extracting different types of numerical values from different types of documents. We also did not have the resources to audit the gold labels of the original dataset. The Taiwan item in Table~\ref{tab:examples} shows that there is at least one incorrect gold answer found after human review of a small sample, but without a larger sample we do not know how common this is. Though we tried to control for deletion detection by deleting data from unrelated spans in variant \(A\), we cannot rule out that the deletion itself invites some abstention: RL at \(\lambda = 1\) abstains \(0.026\) more on \(A\) than on \(A0\). The grader is lenient about units, which may boost all models in some way. We did not test few-shot prompting, which might have taught abstention without training.
+
+Adding a penalty for wrong answers taught a 4B model to abstain from answering with nearly all of the effect realized at \(\lambda = 1\). Supervised fine-tuning with gold and explicit NOT STATED labels is the cheaper way to learn the data-defined kind of abstention, but the model-defined kind, abstaining when the model is likely to be wrong, is where the RL penalty pays off. The RL method cut wrong answers on answerable questions to about a third of SFT's rate. A natural next step is to follow the method proposed by R-Tuning in which we derive the model-defined labels to see if we can train using SFT to teach both types of abstention.
+
+\section*{Acknowledgments}
+
+This project used Claude (Anthropic) in two forms between November 2, 2026, and November 28, 2026: Claude Code, a coding agent, and Claude in chat. Under my direction, Claude Code helped write the data-construction, grading, training and analysis code, and helped run the training on my local GPU machine. It also assisted with the evaluation code and monitoring long-running analysis jobs. Claude also suggested the paper's section structure, reviewed each section after I wrote it, corrected spelling and notation, checked citations, and formatted Table~\ref{tab:examples} and the final document in the NeurIPS format. I chose the question and the design based on my real needs in engineering parsing RAG workflows at my day-to-day job. I chose the applicable papers, though I used Claude Chat to help find a large set of potentially useful work, and I decided the direction of the report, wrote the text, and checked the reported numbers against the experiment outputs. I take full responsibility for the content.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

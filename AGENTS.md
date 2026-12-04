@@ -19,7 +19,7 @@ repository commit this was assembled from, and the checksum of every copied file
 | `runs/` | One folder per run: outputs, logs, summaries. `runs/INDEX.md` lists each run's dates | **no** |
 | `models/` | Base models and checkpoints | **no** |
 | `results/` | Tables and figures built by scripts from `runs/` | yes |
-| `paper/` | The current manuscript; `references/` (PDFs not in git), `template/` | yes |
+| `paper/` | `latex/` is the manuscript source (written on Overleaf; see `paper/latex/README.md`); the `.docx` is the earlier version; `references/` (PDFs not in git), `template/` | yes |
 | `release/` | What was posted where, with dates and links; `MANIFEST.md` and `copy-checksums.tsv` for how the repository was assembled | yes |
 | `notes/` | Preregistered predictions (`PREDICTIONS.md`) and the pre-publication `TODO.md` | yes |
 
