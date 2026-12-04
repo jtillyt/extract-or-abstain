@@ -21,10 +21,6 @@ Items to close before anything is published (see `AGENTS.md`).
       the paper keeps its author byline (2026-12-03).
 - [x] **Run outputs**: `runs/` is not published (decided 2026-12-03); every reported number is in the paper and
       `results/`. It stays on disk and goes only to the LAN copy.
-- [ ] **LAN copy** (deferred 2026-12-03): set up the on-prem repository. Plan: add the LAN server as a second remote
-      for this repository (same content as GitHub), and create a LAN-only artifacts repository for `runs/`,
-      `data/raw/` and `data/processed/` (about 630 MB, no checkpoints). Check that a fresh clone of each matches
-      the files on disk. Needs: the LAN server's repository URL.
 - [ ] **Manuscript**: moving to LaTeX on Overleaf; `paper/latex/` holds the conversion of the `.docx` (2026-12-03).
       Upload it to Overleaf, check that it compiles and matches the `.docx`, then treat `paper/latex/` as the source.
       Before making the repository public, decide whether the paper source goes public too (double-blind venues).
@@ -36,7 +32,7 @@ Items to close before anything is published (see `AGENTS.md`).
 
 Record each posting in `release/` with its date and link.
 
-1. [ ] Close the open items above (the LAN copy can wait until after release if the owner agrees).
+1. [ ] Close the open items above.
 2. [ ] Reserve the URLs, private: GitHub `extract-or-abstain`, Hugging Face model (R25) and dataset (A0/A/D variants).
 3. [ ] Add a "Code, model and data" line with those links to the paper; add them to `README.md`,
        `CITATION.cff` (`repository-code`) and the Hugging Face model and dataset cards.
@@ -48,3 +44,12 @@ Record each posting in `release/` with its date and link.
 6. [ ] After the endorsement, submit the same PDF to arXiv.
 7. [ ] With the arXiv ID: add it to `README.md`, the Hugging Face cards and `preferred-citation` in `CITATION.cff`;
        tag `v1.0` on GitHub.
+
+## Post-release
+
+Moved here with the owner's OK (2026-12-03); these do not block the release.
+
+- [ ] **LAN copy** (deferred 2026-12-03): set up the on-prem repository. Plan: add the LAN server as a second remote
+      for this repository (same content as GitHub), and create a LAN-only artifacts repository for `runs/`,
+      `data/raw/` and `data/processed/` (about 630 MB, no checkpoints). Check that a fresh clone of each matches
+      the files on disk. Needs: the LAN server's repository URL.
