@@ -70,7 +70,8 @@ Use these names, and create a folder only when there is code for it:
 - Do not rename `runs/R01`…`R45`, `B0-*`, `B1-*`: the scoring code finds runs by these names.
 - `results/` and the paper's numbers must be reproducible by a script from `runs/`; say which script in the file.
 - Nothing is published (repository made public, paper posted, data or weights uploaded) while `notes/TODO.md`
-  has an open item. Close each item or move it, with the owner's OK, to a post-release list.
+  has an open item outside its Post-release section. Close each item or move it, with the owner's OK, to that
+  section.
 - Record every public posting (arXiv, OpenReview, a talk, a code release) in `release/` with its date and link.
 - Licenses by part: code MIT (`LICENSE`), dataset variants CC BY 4.0 (`data/processed/`), model weights
   Apache-2.0 (`models/`), paper CC BY 4.0 (`paper/`). New code is MIT; anything shipped from `data/processed/` or
