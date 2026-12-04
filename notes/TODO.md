@@ -45,8 +45,9 @@ Record each posting in `release/` with its date and link.
        DataBuild tests; dataset loads with `datasets` (splits and counts match `manifest.json`); model weights and
        tokenizer match the local SHA-256, config and tokenizer load from the Hub. Left: a generation test of the
        uploaded model on a GPU machine (optional, owner's call).
-5. [ ] Make the GitHub repository and both Hugging Face repositories public, so the links in the paper work.
-6. [ ] Zenodo: sign in with GitHub and switch on archiving for `jtillyt/extract-or-abstain` *before* step 7;
+5. [x] Make the GitHub repository and both Hugging Face repositories public, so the links in the paper work
+       (2026-12-04; checked logged out, recorded in `release/POSTINGS.md`).
+6. [x] Zenodo: sign in with GitHub and switch on archiving for `jtillyt/extract-or-abstain` *before* step 7;
        Zenodo archives each GitHub release made after that and gives it a DOI (one DOI per version plus one
        for all versions).
 7. [ ] GitHub release `v0.9-preprint` with the compiled PDF attached (the Overleaf build). Copy the PDF into
