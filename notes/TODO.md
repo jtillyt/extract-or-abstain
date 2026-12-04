@@ -7,7 +7,7 @@ Items to close before anything is published (see `AGENTS.md`).
 - [x] **CITATION.cff**: repository URL `https://github.com/jtillyt/extract-or-abstain` added (2026-12-03). The
       research is published under the author's own name: GitHub, arXiv and LinkedIn user `jtillyt`, website
       `https://jamesthomas.dev`, contact email `jt@jamesthomas.dev` (paper, commits from 2026-12-03 on).
-      `preferred-citation` waits for the arXiv ID (checklist step 7).
+      `preferred-citation` waits for the arXiv ID (checklist step 10).
 - [x] **Test outputs**: in `runs/`, from the evidence archive. `scripts/rescore_check.py` re-graded R02/R05/R08
       (batch 1e-6 λ1) and R17/R19/R20 (SFT): every grade and summary matched, and the seed means match
       `runs/stageF-analysis/scorecard.md` (2026-12-03).
@@ -39,22 +39,35 @@ Record each posting in `release/` with its date and link.
        `jtillyt/extract-or-abstain-qwen3.5-4b` and dataset `jtillyt/extract-or-abstain`.
 3. [x] Links to code, model and data (2026-12-03): in the paper (after the abstract), `README.md`, `CITATION.cff`
        (`repository-code`) and the Hugging Face cards (sources in `release/huggingface/`).
-4. [ ] Push to GitHub and test a fresh clone (`uv sync`, tests). Upload R25 (extracted safetensors, config, tokenizer,
+4. [x] Push to GitHub and test a fresh clone (`uv sync`, tests). Upload R25 (extracted safetensors, config, tokenizer,
        model card, `models/LICENSE`, `models/NOTICE.md`) and the dataset (`data/processed/`, card, `NOTICE.md`);
        check that both download and load. Done 2026-12-03: fresh clone on Windows passed 154 Python and 87
        DataBuild tests; dataset loads with `datasets` (splits and counts match `manifest.json`); model weights and
        tokenizer match the local SHA-256, config and tokenizer load from the Hub. Left: a generation test of the
        uploaded model on a GPU machine (optional, owner's call).
-5. [ ] Make GitHub and Hugging Face public; post the paper on OpenReview (check the venue makes it publicly
-       visible) and send the link to the endorser.
-6. [ ] After the endorsement, submit the same PDF to arXiv.
-7. [ ] With the arXiv ID: add it to `README.md`, the Hugging Face cards and `preferred-citation` in `CITATION.cff`;
-       tag `v1.0` on GitHub.
+5. [ ] Make the GitHub repository and both Hugging Face repositories public, so the links in the paper work.
+6. [ ] Zenodo: sign in with GitHub and switch on archiving for `jtillyt/extract-or-abstain` *before* step 7;
+       Zenodo archives each GitHub release made after that and gives it a DOI (one DOI per version plus one
+       for all versions).
+7. [ ] GitHub release `v0.9-preprint` with the compiled PDF attached (the Overleaf build). Copy the PDF into
+       `release/` and record the release link and the Zenodo DOI there. Add the DOI to `README.md` and
+       `CITATION.cff`.
+8. [ ] Start the arXiv submission (primary cs.CL, cross-list cs.LG) to get an endorsement code. Email the code to the
+       endorser with the release link. arXiv no longer endorses new authors by institutional email alone
+       (policy of 2026-01-21), so a personal endorsement from an established author in the category is needed;
+       arXiv checks the endorser's eligibility when they use the code.
+9. [ ] After the endorsement, submit the same PDF to arXiv.
+10. [ ] With the arXiv ID: add it to `README.md`, the Hugging Face cards and `preferred-citation` in `CITATION.cff`;
+        tag `v1.0` on GitHub (Zenodo archives it as a new version). Record the posting in `release/`.
 
 ## Post-release
 
 Moved here with the owner's OK (2026-12-03); these do not block the release.
 
+- [ ] **Venue** (2026-12-04): submit to a peer-reviewed venue (a conference or workshop on OpenReview, or TMLR).
+      The OpenReview account is ready. Most are double-blind: make an anonymized copy in the venue's style (no
+      name, no links to `jtillyt` repositories), separate from the arXiv version. Check the venue's policy on
+      papers already on arXiv.
 - [ ] **LAN copy** (deferred 2026-12-03): set up the on-prem repository. Plan: add the LAN server as a second remote
       for this repository (same content as GitHub), and create a LAN-only artifacts repository for `runs/`,
       `data/raw/` and `data/processed/` (about 630 MB, no checkpoints). Check that a fresh clone of each matches
