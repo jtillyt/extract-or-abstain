@@ -54,7 +54,8 @@ Record each posting in `release/` with its date and link.
        `release/` and record the release link and the Zenodo DOI there. Add the DOI to `README.md` and
        `CITATION.cff`. Done 2026-12-04: DOI 10.5281/zenodo.24816647 (all versions 10.5281/zenodo.24816645);
        the archived snapshot holds the same PDF (checked by SHA-256).
-8. [ ] Start the arXiv submission (primary cs.CL, cross-list cs.LG) to get an endorsement code. Email the code to the
+8. [ ] Start the arXiv submission (primary cs.AI, the owner's choice; cross-lists such as cs.CL and cs.LG to be
+       decided at submission) to get an endorsement code. Email the code to the
        endorser with the release link. arXiv no longer endorses new authors by institutional email alone
        (policy of 2026-01-21), so a personal endorsement from an established author in the category is needed;
        arXiv checks the endorser's eligibility when they use the code.
@@ -74,6 +75,11 @@ Moved here with the owner's OK (2026-12-03); these do not block the release.
       The OpenReview account is ready. Most are double-blind: make an anonymized copy in the venue's style (no
       name, no links to `jtillyt` repositories), separate from the arXiv version. Check the venue's policy on
       papers already on arXiv.
+- [ ] **Project page** (after arXiv, 2026-12-04): a static page at a fixed path under `https://jamesthomas.dev`
+      (not a separate domain). Ideas: a λ slider showing the answer threshold λ/(1+λ), and a trade-off explorer
+      built from `results/`. An example browser would need a curated subset of model outputs to be published
+      (`runs/` stays private; outputs derive from TAT-QA, so CC BY 4.0 with attribution). Never contradict the
+      paper; label any analysis that is not in it, and say which paper version the page matches.
 - [ ] **LAN copy** (deferred 2026-12-03): set up the on-prem repository. Plan: add the LAN server as a second remote
       for this repository (same content as GitHub), and create a LAN-only artifacts repository for `runs/`,
       `data/raw/` and `data/processed/` (about 630 MB, no checkpoints). Check that a fresh clone of each matches
