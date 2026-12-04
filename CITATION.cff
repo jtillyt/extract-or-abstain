@@ -8,7 +8,13 @@ authors:
     alias: jtillyt
     website: "https://jamesthomas.dev"
 repository-code: "https://github.com/jtillyt/extract-or-abstain"
-date-released: 2026-11-29
+version: 0.9-preprint
+date-released: 2026-12-04
+abstract: >-
+  Code, data and paper for Extract or Abstain. Qwen3.5-4B is fine-tuned with GRPO under a ternary reward
+  (+1 correct, 0 abstain, -lambda wrong) on TAT-QA questions whose supporting evidence was deleted, so the
+  correct response is NOT STATED. On those questions the wrong-answer rate fell from 0.145 (untrained) to
+  0.038. The preprint PDF is in release/.
 license: MIT  # code; data variants and paper CC-BY-4.0, model weights Apache-2.0 (see README)
 keywords:
   - abstention
@@ -16,4 +22,4 @@ keywords:
   - reinforcement learning
   - TAT-QA
   - numeric extraction
-# TODO (release checklist step 10): add version and a preferred-citation block once the paper is on arXiv.
+# TODO (release checklist step 10): set version 1.0 and add a preferred-citation block once the paper is on arXiv.
