@@ -21,6 +21,6 @@ Items to close before anything is published (see `AGENTS.md`).
       the paper keeps its author byline (2026-12-03).
 - [ ] **Manuscript**: `paper/Extract_or_Abstain-James_Thomas-v2.docx` is the current version. Decide on the
       source format going forward (LaTeX for a venue? `paper/template/nips2015.docx` is the Word template used).
-- [ ] **Release model**: R25 checkpoint-129 (λ3, batch scaling, lr 3e-6, seed 0), chosen by dev score before
-      looking at test (2026-12-03). Back it up on a second drive. The other checkpoints are kept for now; the
+- [ ] **Release model**: R25 checkpoint-129 (λ3, batch scaling, lr 3e-6, seed 0), chosen by its dev score
+      (best of all runs), not its test score (2026-12-03). Back it up on a second drive. The other checkpoints are kept for now; the
       cleanup plan is in `models/LOCAL.md`.
