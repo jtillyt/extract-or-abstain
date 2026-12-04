@@ -21,8 +21,10 @@ Items to close before anything is published (see `AGENTS.md`).
       the paper keeps its author byline (2026-12-03).
 - [x] **Run outputs**: `runs/` is not published (decided 2026-12-03); every reported number is in the paper and
       `results/`. It stays on disk and goes only to the LAN copy.
-- [ ] **LAN copy**: set up the on-prem repository: this repository as a second remote, plus a LAN-only artifacts
-      repository for `runs/`, `data/raw/` and `data/processed/` (no checkpoints).
+- [ ] **LAN copy** (deferred 2026-12-03): set up the on-prem repository. Plan: add the LAN server as a second remote
+      for this repository (same content as GitHub), and create a LAN-only artifacts repository for `runs/`,
+      `data/raw/` and `data/processed/` (about 630 MB, no checkpoints). Check that a fresh clone of each matches
+      the files on disk. Needs: the LAN server's repository URL.
 - [ ] **Manuscript**: moving to LaTeX on Overleaf; `paper/latex/` holds the conversion of the `.docx` (2026-12-03).
       Upload it to Overleaf, check that it compiles and matches the `.docx`, then treat `paper/latex/` as the source.
       Before making the repository public, decide whether the paper source goes public too (double-blind venues).
