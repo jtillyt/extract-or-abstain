@@ -4,8 +4,10 @@ Items to close before anything is published (see `AGENTS.md`).
 
 - [x] **LICENSE**: code MIT, dataset variants CC BY 4.0, model weights Apache-2.0, paper CC BY 4.0 (2026-12-03);
       see the License section of `README.md`.
-- [ ] **CITATION.cff**: add the repository URL and a `preferred-citation` once the paper is posted. Record the
-      posting in `release/`.
+- [x] **CITATION.cff**: repository URL `https://github.com/jtillyt/extract-or-abstain` added (2026-12-03). The
+      research is published under the author's own name: GitHub, arXiv and LinkedIn user `jtillyt`, website
+      `https://jamesthomas.dev`, contact email `jt@jamesthomas.dev` (paper, commits from 2026-12-03 on).
+      `preferred-citation` waits for the arXiv ID (checklist step 7).
 - [x] **Test outputs**: in `runs/`, from the evidence archive. `scripts/rescore_check.py` re-graded R02/R05/R08
       (batch 1e-6 λ1) and R17/R19/R20 (SFT): every grade and summary matched, and the seed means match
       `runs/stageF-analysis/scorecard.md` (2026-12-03).
@@ -33,7 +35,9 @@ Items to close before anything is published (see `AGENTS.md`).
 Record each posting in `release/` with its date and link.
 
 1. [ ] Close the open items above.
-2. [ ] Reserve the URLs, private: GitHub `extract-or-abstain`, Hugging Face model (R25) and dataset (A0/A/D variants).
+2. [ ] Reserve the URLs, private: GitHub `jtillyt/extract-or-abstain`, Hugging Face model (R25) and dataset
+       (A0/A/D variants) under the Hugging Face user `jtillyt` (create it if needed; if the name is taken, update
+       this line and use the same name everywhere).
 3. [ ] Add a "Code, model and data" line with those links to the paper; add them to `README.md`,
        `CITATION.cff` (`repository-code`) and the Hugging Face model and dataset cards.
 4. [ ] Push to GitHub and test a fresh clone (`uv sync`, tests). Upload R25 (extracted safetensors, config, tokenizer,

@@ -5,6 +5,9 @@ type: software
 authors:
   - given-names: James
     family-names: Thomas
+    alias: jtillyt
+    website: "https://jamesthomas.dev"
+repository-code: "https://github.com/jtillyt/extract-or-abstain"
 date-released: 2026-11-29
 license: MIT  # code; data variants and paper CC-BY-4.0, model weights Apache-2.0 (see README)
 keywords:
@@ -13,4 +16,4 @@ keywords:
   - reinforcement learning
   - TAT-QA
   - numeric extraction
-# TODO: add version, repository-code URL, and a preferred-citation block once the paper is posted.
+# TODO (release checklist step 7): add version and a preferred-citation block once the paper is on arXiv.
