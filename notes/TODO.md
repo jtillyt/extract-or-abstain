@@ -31,3 +31,20 @@ Items to close before anything is published (see `AGENTS.md`).
 - [ ] **Release model**: R25 checkpoint-129 (λ3, batch scaling, lr 3e-6, seed 0), chosen by its dev score
       (best of all runs), not its test score (2026-12-03). Back it up on a second drive. The other checkpoints are kept for now; the
       cleanup plan is in `models/LOCAL.md`.
+
+## Release checklist (in order)
+
+Record each posting in `release/` with its date and link.
+
+1. [ ] Close the open items above (the LAN copy can wait until after release if the owner agrees).
+2. [ ] Reserve the URLs, private: GitHub `extract-or-abstain`, Hugging Face model (R25) and dataset (A0/A/D variants).
+3. [ ] Add a "Code, model and data" line with those links to the paper; add them to `README.md`,
+       `CITATION.cff` (`repository-code`) and the Hugging Face model and dataset cards.
+4. [ ] Push to GitHub and test a fresh clone (`uv sync`, tests). Upload R25 (extracted safetensors, config, tokenizer,
+       model card, `models/LICENSE`, `models/NOTICE.md`) and the dataset (`data/processed/`, card, `NOTICE.md`);
+       check that both download and load.
+5. [ ] Make GitHub and Hugging Face public; post the paper on OpenReview (check the venue makes it publicly
+       visible) and send the link to the endorser.
+6. [ ] After the endorsement, submit the same PDF to arXiv.
+7. [ ] With the arXiv ID: add it to `README.md`, the Hugging Face cards and `preferred-citation` in `CITATION.cff`;
+       tag `v1.0` on GitHub.
