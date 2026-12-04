@@ -50,9 +50,10 @@ Record each posting in `release/` with its date and link.
 6. [x] Zenodo: sign in with GitHub and switch on archiving for `jtillyt/extract-or-abstain` *before* step 7;
        Zenodo archives each GitHub release made after that and gives it a DOI (one DOI per version plus one
        for all versions).
-7. [ ] GitHub release `v0.9-preprint` with the compiled PDF attached (the Overleaf build). Copy the PDF into
+7. [x] GitHub release `v0.9-preprint` with the compiled PDF attached (the Overleaf build). Copy the PDF into
        `release/` and record the release link and the Zenodo DOI there. Add the DOI to `README.md` and
-       `CITATION.cff`.
+       `CITATION.cff`. Done 2026-12-04: DOI 10.5281/zenodo.24816647 (all versions 10.5281/zenodo.24816645);
+       the archived snapshot holds the same PDF (checked by SHA-256).
 8. [ ] Start the arXiv submission (primary cs.CL, cross-list cs.LG) to get an endorsement code. Email the code to the
        endorser with the release link. arXiv no longer endorses new authors by institutional email alone
        (policy of 2026-01-21), so a personal endorsement from an established author in the category is needed;

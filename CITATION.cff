@@ -10,6 +10,14 @@ authors:
 repository-code: "https://github.com/jtillyt/extract-or-abstain"
 version: 0.9-preprint
 date-released: 2026-12-04
+doi: 10.5281/zenodo.24816645
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24816645
+    description: "Zenodo, all versions"
+  - type: doi
+    value: 10.5281/zenodo.24816647
+    description: "Zenodo, v0.9-preprint"
 abstract: >-
   Code, data and paper for Extract or Abstain. Qwen3.5-4B is fine-tuned with GRPO under a ternary reward
   (+1 correct, 0 abstain, -lambda wrong) on TAT-QA questions whose supporting evidence was deleted, so the

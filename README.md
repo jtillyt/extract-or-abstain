@@ -1,10 +1,15 @@
 # Extract or Abstain
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24816645.svg)](https://doi.org/10.5281/zenodo.24816645)
+
 Does a ternary reward (+1 correct, 0 abstain, −λ wrong) in GRPO teach a model to abstain when the answer is not in
 the document? Repository layout, language folders and working rules are in `AGENTS.md`.
 
 - **Paper:** *Extract or Abstain: Teaching Abstention on Numeric Extraction with a Ternary GRPO Reward*, James
-  Thomas (link to follow); LaTeX source in `paper/latex/`
+  Thomas. Preprint v0.9: [PDF](https://github.com/jtillyt/extract-or-abstain/releases/tag/v0.9-preprint),
+  archived on Zenodo with the code as [10.5281/zenodo.24816647](https://doi.org/10.5281/zenodo.24816647)
+  (all versions: [10.5281/zenodo.24816645](https://doi.org/10.5281/zenodo.24816645)); arXiv link to follow.
+  LaTeX source in `paper/latex/`
 - **Model:** [jtillyt/extract-or-abstain-qwen3.5-4b](https://huggingface.co/jtillyt/extract-or-abstain-qwen3.5-4b)
   (R25, checkpoint 129)
 - **Data:** [jtillyt/extract-or-abstain](https://huggingface.co/datasets/jtillyt/extract-or-abstain)
