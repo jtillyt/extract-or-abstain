@@ -19,6 +19,10 @@ Items to close before anything is published (see `AGENTS.md`).
       evaluation jobs (2026-12-03).
 - [x] **Independent presentation**: course, class and school references removed from the repository and its history;
       the paper keeps its author byline (2026-12-03).
+- [x] **Run outputs**: `runs/` is not published (decided 2026-12-03); every reported number is in the paper and
+      `results/`. It stays on disk and goes only to the LAN copy.
+- [ ] **LAN copy**: set up the on-prem repository: this repository as a second remote, plus a LAN-only artifacts
+      repository for `runs/`, `data/raw/` and `data/processed/` (no checkpoints).
 - [ ] **Manuscript**: moving to LaTeX on Overleaf; `paper/latex/` holds the conversion of the `.docx` (2026-12-03).
       Upload it to Overleaf, check that it compiles and matches the `.docx`, then treat `paper/latex/` as the source.
       Before making the repository public, decide whether the paper source goes public too (double-blind venues).
