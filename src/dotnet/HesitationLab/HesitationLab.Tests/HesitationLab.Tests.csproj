@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+    <!-- The formula tests parse with the same XamlMath parser the app's FormulaBlock uses. -->
+    <PackageReference Include="AvaloniaMath" Version="2.1.0" />
+    <!-- AvaloniaMath allows Avalonia [11, 12) and would resolve 11.0.0; use the app's version. -->
+    <PackageReference Include="Avalonia" Version="11.3.13" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\HesitationLab.Core\HesitationLab.Core.csproj" />
+  </ItemGroup>
+</Project>

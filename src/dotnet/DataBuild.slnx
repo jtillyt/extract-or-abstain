@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="DataBuild.Tests/DataBuild.Tests.csproj" />
+  <Project Path="DataBuild/DataBuild.csproj" />
+</Solution>

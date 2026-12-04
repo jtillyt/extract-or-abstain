@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+title: "Extract or Abstain: Teaching Abstention on Numeric Extraction with a Ternary GRPO Reward"
+type: software
+authors:
+  - given-names: James
+    family-names: Thomas
+date-released: 2026-11-29
+license: MIT  # code; data variants and paper CC-BY-4.0, model weights Apache-2.0 (see README)
+keywords:
+  - abstention
+  - GRPO
+  - reinforcement learning
+  - TAT-QA
+  - numeric extraction
+# TODO: add version, repository-code URL, and a preferred-citation block once the paper is posted.

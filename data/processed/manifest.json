@@ -1,0 +1,192 @@
+{
+  "counts": {
+    "dev": {
+      "d_derivable": {
+        "false": 78,
+        "true": 167
+      },
+      "d_drops": {
+        "DuplicateRowLabel": {
+          "table": 5,
+          "table-text": 10
+        },
+        "ValueLeaks": {
+          "table": 2,
+          "table-text": 12,
+          "text": 10
+        }
+      },
+      "drops": {
+        "Comparison": {
+          "table": 57,
+          "table-text": 15,
+          "text": 1
+        },
+        "EvidenceInSeveralUnits": {
+          "table": 6,
+          "table-text": 25,
+          "text": 10
+        },
+        "EvidenceNotFound": {
+          "text": 1
+        },
+        "NotOneNumber": {
+          "table": 5,
+          "table-text": 25,
+          "text": 272
+        },
+        "NotSpan": {
+          "table": 601,
+          "table-text": 326,
+          "text": 40
+        }
+      },
+      "items": 813,
+      "items_by_variant": {
+        "A": 284,
+        "A0": 284,
+        "D": 245
+      },
+      "kept_by_answer_from": {
+        "table": 103,
+        "table-text": 116,
+        "text": 65
+      },
+      "kept_by_evidence_kind": {
+        "row": 211,
+        "sentence": 73
+      },
+      "kept_questions": 284
+    },
+    "test": {
+      "d_derivable": {
+        "false": 91,
+        "true": 146
+      },
+      "d_drops": {
+        "DuplicateRowLabel": {
+          "table": 8,
+          "table-text": 3
+        },
+        "ValueLeaks": {
+          "table": 1,
+          "table-text": 11,
+          "text": 11
+        }
+      },
+      "drops": {
+        "Comparison": {
+          "table": 72,
+          "table-text": 11,
+          "text": 2
+        },
+        "EvidenceInSeveralUnits": {
+          "table": 19,
+          "table-text": 24,
+          "text": 11
+        },
+        "NotOneNumber": {
+          "table": 5,
+          "table-text": 31,
+          "text": 268
+        },
+        "NotSpan": {
+          "table": 565,
+          "table-text": 352,
+          "text": 32
+        }
+      },
+      "items": 779,
+      "items_by_variant": {
+        "A": 271,
+        "A0": 271,
+        "D": 237
+      },
+      "kept_by_answer_from": {
+        "table": 75,
+        "table-text": 128,
+        "text": 68
+      },
+      "kept_by_evidence_kind": {
+        "row": 187,
+        "sentence": 84
+      },
+      "kept_questions": 271
+    },
+    "train": {
+      "d_derivable": {
+        "false": 668,
+        "true": 1287
+      },
+      "d_drops": {
+        "DuplicateRowLabel": {
+          "table": 49,
+          "table-text": 50
+        },
+        "ValueLeaks": {
+          "table": 8,
+          "table-text": 34,
+          "text": 56
+        }
+      },
+      "drops": {
+        "Comparison": {
+          "table": 545,
+          "table-text": 124,
+          "text": 13
+        },
+        "EvidenceInSeveralUnits": {
+          "table": 98,
+          "table-text": 178,
+          "text": 110
+        },
+        "EvidenceKindMismatch": {
+          "table": 4
+        },
+        "EvidenceNotFound": {
+          "table": 9,
+          "table-text": 1,
+          "text": 1
+        },
+        "NoControlUnit": {
+          "table": 2,
+          "table-text": 9
+        },
+        "NotOneNumber": {
+          "table": 70,
+          "table-text": 255,
+          "text": 2151
+        },
+        "NotSpan": {
+          "table": 4458,
+          "table-text": 2701,
+          "text": 334
+        }
+      },
+      "items": 4107,
+      "items_by_variant": {
+        "A": 2152,
+        "D": 1955
+      },
+      "kept_by_answer_from": {
+        "table": 734,
+        "table-text": 902,
+        "text": 516
+      },
+      "kept_by_evidence_kind": {
+        "row": 1600,
+        "sentence": 552
+      },
+      "kept_questions": 2152
+    }
+  },
+  "dotnet_version": "10.0.12",
+  "seed": 0,
+  "sha256": {
+    "dev.jsonl": "d488e0e3d76992793a92ca69226be5573a2d00f43fbde575a7b0778ef87128c7",
+    "test.jsonl": "e80c154c839f7a8f08bb8dd1f31ca4603c2be9591fc32a094e35066b2e62539f",
+    "train.jsonl": "b99ac9855ac127306d5df0c456f20679efa5e30a386ceec237afbedc94498e5f"
+  },
+  "tatqa_commit": "870accc41953dcde885aabeb963d94aabdc0fbc3",
+  "train_steps_per_epoch": 129
+}

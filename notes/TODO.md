@@ -1,0 +1,25 @@
+# TODO
+
+Items to close before anything is published (see `AGENTS.md`).
+
+- [x] **LICENSE**: code MIT, dataset variants CC BY 4.0, model weights Apache-2.0, paper CC BY 4.0 (2026-12-03);
+      see the License section of `README.md`.
+- [ ] **CITATION.cff**: add the repository URL and a `preferred-citation` once the paper is posted. Record the
+      posting in `release/`.
+- [x] **Test outputs**: in `runs/`, from the evidence archive. `scripts/rescore_check.py` re-graded R02/R05/R08
+      (batch 1e-6 λ1) and R17/R19/R20 (SFT): every grade and summary matched, and the seed means match
+      `runs/stageF-analysis/scorecard.md` (2026-12-03).
+- [x] **Training machine**: nothing there is newer than 2026-11-15, the last day of tests (confirmed 2026-12-03).
+- [x] **Python on Windows**: GPU packages are Linux-only; the `analysis` group (numpy, matplotlib) installs everywhere,
+      so `uv sync` on Windows/macOS gives a CPU-only environment. Re-lock kept all 220 Linux packages at the same
+      versions and hashes (2026-12-03).
+- [x] **Package install**: `extract-or-abstain` is an installable package (hatchling, `src/python/extract`);
+      `uv sync` installs it editable, so no `PYTHONPATH` is needed (2026-12-03).
+- [x] **Scripts**: everything in `scripts/` runs on any machine; `scripts/run_eval.sh` covers the test and dev
+      evaluation jobs (2026-12-03).
+- [x] **Independent presentation**: course, class and school references removed from the repository and its history;
+      the paper keeps its author byline (2026-12-03).
+- [ ] **Manuscript**: `paper/Extract_or_Abstain-James_Thomas-v2.docx` is the current version. Decide on the
+      source format going forward (LaTeX for a venue? `paper/template/nips2015.docx` is the Word template used).
+- [ ] **Checkpoints**: they are kept outside the repository (`models/LOCAL.md` says where) and are the only copy.
+      Back them up on a second drive if they matter.

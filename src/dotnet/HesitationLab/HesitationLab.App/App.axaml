@@ -1,0 +1,58 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="HesitationLab.App.App"
+             RequestedThemeVariant="Default">
+  <!-- Plot colours. The Skia controls read these by key for the active theme variant. -->
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <Color x:Key="Lab.PlotBackground">#FFFFFFFF</Color>
+          <Color x:Key="Lab.Foreground">#FF1B1F24</Color>
+          <Color x:Key="Lab.Muted">#FF6A737D</Color>
+          <Color x:Key="Lab.Grid">#FFE3E6EA</Color>
+          <Color x:Key="Lab.Correct">#FF1A7F37</Color>
+          <Color x:Key="Lab.Abstain">#FF0969DA</Color>
+          <Color x:Key="Lab.Wrong">#FFCF222E</Color>
+          <Color x:Key="Lab.NonAnswer">#FFBC4C00</Color>
+          <Color x:Key="Lab.ItemA">#FF8250DF</Color>
+          <Color x:Key="Lab.ItemD">#FF0F7B6C</Color>
+          <Color x:Key="Lab.Threshold">#FFBF8700</Color>
+          <Color x:Key="Lab.Selection">#FF1B1F24</Color>
+          <Color x:Key="Lab.Callout">#FFFFF8C5</Color>
+          <Color x:Key="Lab.Series5">#FF6A737D</Color>
+          <!-- Formula symbols with no plot colour of their own: λ and η (the inspector's LaTeX formulas). -->
+          <Color x:Key="Lab.Lambda">#FFBF3989</Color>
+          <Color x:Key="Lab.Eta">#FF4D7C0F</Color>
+          <SolidColorBrush x:Key="Lab.PlotBackgroundBrush" Color="#FFFFFFFF" />
+          <SolidColorBrush x:Key="Lab.ForegroundBrush" Color="#FF1B1F24" />
+          <SolidColorBrush x:Key="Lab.MutedBrush" Color="#FF6A737D" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+          <Color x:Key="Lab.PlotBackground">#FF16191D</Color>
+          <Color x:Key="Lab.Foreground">#FFE6EDF3</Color>
+          <Color x:Key="Lab.Muted">#FF8B949E</Color>
+          <Color x:Key="Lab.Grid">#FF2D333B</Color>
+          <Color x:Key="Lab.Correct">#FF3FB950</Color>
+          <Color x:Key="Lab.Abstain">#FF58A6FF</Color>
+          <Color x:Key="Lab.Wrong">#FFFF7B72</Color>
+          <Color x:Key="Lab.NonAnswer">#FFFFA657</Color>
+          <Color x:Key="Lab.ItemA">#FFBC8CFF</Color>
+          <Color x:Key="Lab.ItemD">#FF39C5BB</Color>
+          <Color x:Key="Lab.Threshold">#FFE3B341</Color>
+          <Color x:Key="Lab.Selection">#FFE6EDF3</Color>
+          <Color x:Key="Lab.Callout">#FF3A3216</Color>
+          <Color x:Key="Lab.Series5">#FF8B949E</Color>
+          <Color x:Key="Lab.Lambda">#FFF778BA</Color>
+          <Color x:Key="Lab.Eta">#FFA3D65C</Color>
+          <SolidColorBrush x:Key="Lab.PlotBackgroundBrush" Color="#FF16191D" />
+          <SolidColorBrush x:Key="Lab.ForegroundBrush" Color="#FFE6EDF3" />
+          <SolidColorBrush x:Key="Lab.MutedBrush" Color="#FF8B949E" />
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </Application.Resources>
+  <Application.Styles>
+    <FluentTheme />
+  </Application.Styles>
+</Application>

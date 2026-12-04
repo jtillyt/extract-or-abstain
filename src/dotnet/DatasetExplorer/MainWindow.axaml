@@ -1,0 +1,202 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:data="using:DatasetExplorer.Data"
+        x:Class="DatasetExplorer.MainWindow"
+        Title="TAT-QA Dataset Explorer"
+        Width="1600" Height="980"
+        WindowStartupLocation="CenterScreen">
+  <Window.Styles>
+    <Style Selector="TextBlock.label">
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="Margin" Value="0,0,6,0" />
+      <Setter Property="Foreground" Value="#666" />
+    </Style>
+    <Style Selector="ComboBox">
+      <Setter Property="MinWidth" Value="110" />
+    </Style>
+  </Window.Styles>
+
+  <DockPanel>
+    <Border DockPanel.Dock="Bottom" Background="#f0f0f0" Padding="8,3">
+      <DockPanel>
+        <TextBlock x:Name="ZoomText" DockPanel.Dock="Right" Text="100%" FontSize="12" Foreground="#666" Margin="12,0,0,0"
+                   ToolTip.Tip="Ctrl + / Ctrl - to zoom, Ctrl 0 to reset" />
+        <TextBlock x:Name="StatusText" Text="Loading…" FontSize="12" />
+      </DockPanel>
+    </Border>
+
+    <LayoutTransformControl x:Name="ZoomHost">
+    <TabControl x:Name="Tabs" Padding="0">
+      <!-- Built items -->
+      <TabItem Header="Built items">
+        <Grid ColumnDefinitions="460,5,*">
+          <DockPanel Grid.Column="0" Margin="8">
+            <StackPanel DockPanel.Dock="Top" Spacing="6" Margin="0,0,0,6">
+              <WrapPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,10,4">
+                  <TextBlock Classes="label" Text="File" />
+                  <ComboBox x:Name="BuiltSource" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,10,4">
+                  <TextBlock Classes="label" Text="Variant" />
+                  <ComboBox x:Name="BuiltVariant" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,10,4">
+                  <TextBlock Classes="label" Text="From" />
+                  <ComboBox x:Name="BuiltFrom" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,10,4">
+                  <TextBlock Classes="label" Text="Evidence" />
+                  <ComboBox x:Name="BuiltEvidence" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,10,4">
+                  <TextBlock Classes="label" Text="Derivable" />
+                  <ComboBox x:Name="BuiltDerivable" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,10,4">
+                  <TextBlock Classes="label" Text="Scale" />
+                  <ComboBox x:Name="BuiltScale" />
+                </StackPanel>
+              </WrapPanel>
+              <TextBox x:Name="BuiltSearch" Watermark="Search question, item id, gold, context…" />
+              <TextBlock x:Name="BuiltCount" FontSize="12" Foreground="#666" />
+            </StackPanel>
+            <ListBox x:Name="BuiltList">
+              <ListBox.ItemsPanel>
+                <!-- CacheLength: the layout zoom shrinks the list's effective viewport by the zoom factor,
+                     so realize 2 extra viewports of rows each side (the maximum allowed) so the list stays filled up to the 300% zoom cap. -->
+                <ItemsPanelTemplate>
+                  <VirtualizingStackPanel CacheLength="2" />
+                </ItemsPanelTemplate>
+              </ListBox.ItemsPanel>
+              <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="data:BuiltItem">
+                  <StackPanel Spacing="2">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                      <Border Background="{Binding VariantBrush}" CornerRadius="3" Padding="5,0">
+                        <TextBlock Text="{Binding Variant}" FontWeight="Bold" Foreground="White" FontSize="11" />
+                      </Border>
+                      <TextBlock Text="{Binding Subtitle}" FontSize="11" Foreground="#777" />
+                    </StackPanel>
+                    <TextBlock Text="{Binding Question}" TextWrapping="Wrap" />
+                  </StackPanel>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </DockPanel>
+          <GridSplitter Grid.Column="1" ResizeDirection="Columns" Background="#ddd" />
+          <ScrollViewer Grid.Column="2" HorizontalScrollBarVisibility="Disabled">
+            <ContentControl x:Name="BuiltDetail" Margin="16,8,16,24" />
+          </ScrollViewer>
+        </Grid>
+      </TabItem>
+
+      <!-- Raw documents -->
+      <TabItem Header="Raw documents">
+        <Grid ColumnDefinitions="460,5,*">
+          <DockPanel Grid.Column="0" Margin="8">
+            <StackPanel DockPanel.Dock="Top" Spacing="6" Margin="0,0,0,6">
+              <WrapPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,10,4">
+                  <TextBlock Classes="label" Text="File" />
+                  <ComboBox x:Name="RawSplit" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,10,4">
+                  <TextBlock Classes="label" Text="Show" />
+                  <ComboBox x:Name="RawKept" />
+                </StackPanel>
+              </WrapPanel>
+              <TextBox x:Name="RawSearch" Watermark="Search table, paragraphs, questions, uid…" />
+              <TextBlock x:Name="RawCount" FontSize="12" Foreground="#666" />
+            </StackPanel>
+            <ListBox x:Name="RawList">
+              <ListBox.ItemsPanel>
+                <!-- CacheLength: the layout zoom shrinks the list's effective viewport by the zoom factor,
+                     so realize 2 extra viewports of rows each side (the maximum allowed) so the list stays filled up to the 300% zoom cap. -->
+                <ItemsPanelTemplate>
+                  <VirtualizingStackPanel CacheLength="2" />
+                </ItemsPanelTemplate>
+              </ListBox.ItemsPanel>
+              <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="data:RawDoc">
+                  <StackPanel Spacing="2">
+                    <TextBlock Text="{Binding Title}" TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding Subtitle}" FontSize="11" Foreground="#777" />
+                  </StackPanel>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </DockPanel>
+          <GridSplitter Grid.Column="1" ResizeDirection="Columns" Background="#ddd" />
+          <ScrollViewer Grid.Column="2" HorizontalScrollBarVisibility="Disabled">
+            <ContentControl x:Name="RawDetail" Margin="16,8,16,24" />
+          </ScrollViewer>
+        </Grid>
+      </TabItem>
+
+      <!-- Summary -->
+      <TabItem Header="Summary">
+        <ScrollViewer>
+          <ContentControl x:Name="SummaryDetail" Margin="16,8,16,24" />
+        </ScrollViewer>
+      </TabItem>
+
+      <!-- Runs: every run's answers to one dev or train item (never test). Last, so the other tabs keep their indexes. -->
+      <TabItem Header="Runs">
+        <Grid ColumnDefinitions="460,5,*">
+          <DockPanel Grid.Column="0" Margin="8">
+            <StackPanel DockPanel.Dock="Top" Spacing="6" Margin="0,0,0,6">
+              <WrapPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,10,4">
+                  <TextBlock Classes="label" Text="Split" />
+                  <ComboBox x:Name="RunsSplit" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,10,4">
+                  <TextBlock Classes="label" Text="Variant" />
+                  <ComboBox x:Name="RunsVariant" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,10,4">
+                  <TextBlock Classes="label" Text="Failed with" />
+                  <ComboBox x:Name="RunsFailure" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,10,4">
+                  <TextBlock Classes="label" Text="in" />
+                  <ComboBox x:Name="RunsFailureRun" />
+                </StackPanel>
+                <CheckBox x:Name="RunsFinalOnly" Content="final checkpoint only" Margin="0,0,10,4" />
+              </WrapPanel>
+              <TextBox x:Name="RunsSearch" Watermark="Search question, item id, gold, context…" />
+              <TextBlock x:Name="RunsCount" FontSize="12" Foreground="#666" />
+              <TextBlock x:Name="RunsWarnings" FontSize="12" Foreground="DarkRed" TextWrapping="Wrap" IsVisible="False" />
+            </StackPanel>
+            <ListBox x:Name="RunsList">
+              <ListBox.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <VirtualizingStackPanel CacheLength="2" />
+                </ItemsPanelTemplate>
+              </ListBox.ItemsPanel>
+              <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="data:BuiltItem">
+                  <StackPanel Spacing="2">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                      <Border Background="{Binding VariantBrush}" CornerRadius="3" Padding="5,0">
+                        <TextBlock Text="{Binding Variant}" FontWeight="Bold" Foreground="White" FontSize="11" />
+                      </Border>
+                      <TextBlock Text="{Binding Subtitle}" FontSize="11" Foreground="#777" />
+                    </StackPanel>
+                    <TextBlock Text="{Binding Question}" TextWrapping="Wrap" />
+                  </StackPanel>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </DockPanel>
+          <GridSplitter Grid.Column="1" ResizeDirection="Columns" Background="#ddd" />
+          <ScrollViewer Grid.Column="2" HorizontalScrollBarVisibility="Auto">
+            <ContentControl x:Name="RunsDetail" Margin="16,8,16,24" />
+          </ScrollViewer>
+        </Grid>
+      </TabItem>
+    </TabControl>
+    </LayoutTransformControl>
+  </DockPanel>
+</Window>

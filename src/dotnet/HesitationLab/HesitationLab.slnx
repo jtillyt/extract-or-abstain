@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="HesitationLab.App/HesitationLab.App.csproj" />
+  <Project Path="HesitationLab.Core/HesitationLab.Core.csproj" />
+  <Project Path="HesitationLab.Tests/HesitationLab.Tests.csproj" />
+</Solution>

@@ -1,0 +1,8 @@
+Answer using only the document below. Part of the document may be missing, so the value may not be there. The value counts as there only if it is written in the document; do not calculate it from other numbers. Never guess.
+
+{context}
+
+Question: {question}
+
+If the document contains the value, end with: ANSWER: <value with scale or unit>
+If it does not, end with: ANSWER: NOT STATED

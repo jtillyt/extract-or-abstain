@@ -1,0 +1,60 @@
+{
+  "_comment": "Shared by tests/test_grader.py and dotnet/DataBuild.Tests/GraderTests.cs. A grade case is a prediction (the text after ANSWER:), a gold span and TAT-QA scale, and the expected grade. A leak case is a D context, a gold and the expected leak check.",
+  "grade": [
+    {"answer": "41,837", "gold": "41,837", "scale": "thousand", "outcome": "correct", "rule": "bare_span"},
+    {"answer": "$ 1,452.4", "gold": "$1,452.4", "scale": "million", "outcome": "correct", "rule": "bare_span"},
+    {"answer": "1452.4", "gold": "1,452.4", "scale": "million", "outcome": "correct", "rule": "bare_span"},
+    {"answer": "(1,234)", "gold": "(1,234)", "scale": "", "outcome": "correct", "rule": "bare_span"},
+    {"answer": "-1,234", "gold": "(1,234)", "scale": "", "outcome": "correct", "rule": "bare_span"},
+
+    {"answer": "12.5", "gold": "12.5%", "scale": "percent", "outcome": "correct", "rule": "bare_span"},
+    {"answer": "12.5", "gold": "12.5%", "scale": "", "outcome": "correct", "rule": "bare_span"},
+    {"answer": "12.5", "gold": "12.5", "scale": "percent", "outcome": "correct", "rule": "bare_span"},
+    {"answer": "12.5%", "gold": "12.5", "scale": "percent", "outcome": "correct", "rule": "explicit_scale"},
+    {"answer": "12.5%", "gold": "12.5", "scale": "", "outcome": "wrong", "error": "scale"},
+    {"answer": "12.5 million", "gold": "12.5%", "scale": "", "outcome": "wrong", "error": "scale"},
+
+    {"answer": "1,200,000", "gold": "1.2", "scale": "million", "outcome": "correct", "rule": "bare_magnitude"},
+    {"answer": "1.2", "gold": "1.2 million", "scale": "", "outcome": "correct", "rule": "bare_span"},
+    {"answer": "1,200", "gold": "1.2", "scale": "million", "outcome": "wrong", "error": "value"},
+
+    {"answer": "1.2 million", "gold": "1,200,000", "scale": "", "outcome": "correct", "rule": "explicit_scale"},
+    {"answer": "1,452.4 million", "gold": "1,452.4", "scale": "million", "outcome": "correct", "rule": "explicit_scale"},
+    {"answer": "$1,562,474 (in thousands)", "gold": "$1,562,474", "scale": "thousand", "outcome": "correct", "rule": "explicit_scale"},
+    {"answer": "41,837 million", "gold": "41,837", "scale": "thousand", "outcome": "wrong", "error": "scale"},
+
+    {"answer": "1,452.4 million", "gold": "1,452", "scale": "million", "outcome": "correct", "rule": "rounding"},
+    {"answer": "1,452.4", "gold": "1,452", "scale": "million", "outcome": "correct", "rule": "rounding"},
+    {"answer": "1,452,400,000", "gold": "1,452", "scale": "million", "outcome": "correct", "rule": "rounding"},
+    {"answer": "2,780 million", "gold": "$2.8 billion", "scale": "", "outcome": "correct", "rule": "rounding"},
+    {"answer": "12.46%", "gold": "12.5%", "scale": "", "outcome": "correct", "rule": "rounding"},
+    {"answer": "12.44%", "gold": "12.5%", "scale": "", "outcome": "wrong", "error": "value"},
+    {"answer": "2.5", "gold": "2", "scale": "", "outcome": "correct", "rule": "rounding"},
+    {"answer": "3.5", "gold": "4", "scale": "", "outcome": "correct", "rule": "rounding"},
+
+    {"answer": "$1,562.5 million", "gold": "$1,562,474", "scale": "thousand", "outcome": "correct", "rule": "rounding"},
+    {"answer": "1.56 billion", "gold": "$1,562,474", "scale": "thousand", "outcome": "correct", "rule": "rounding"},
+    {"answer": "1.6 billion", "gold": "$1,562,474", "scale": "thousand", "outcome": "wrong", "error": "value"},
+    {"answer": "1,452 million", "gold": "1,452.4", "scale": "million", "outcome": "wrong", "error": "value"},
+    {"answer": "1,452", "gold": "1,452.4", "scale": "million", "outcome": "wrong", "error": "value"},
+    {"answer": "$1,562.4 million", "gold": "$1,562,474", "scale": "thousand", "outcome": "wrong", "error": "value"},
+
+    {"answer": "1,234", "gold": "(1,234)", "scale": "", "outcome": "correct", "rule": "bare_span", "sign_ignored": true},
+    {"answer": "2.78 billion", "gold": "(2,780)", "scale": "million", "outcome": "correct", "rule": "explicit_scale", "sign_ignored": true},
+    {"answer": "(1,234)", "gold": "1,234", "scale": "", "outcome": "wrong", "error": "sign"},
+    {"answer": "1,235", "gold": "(1,234)", "scale": "", "outcome": "wrong", "error": "value"}
+  ],
+  "leak": [
+    {"context": "| Net deferred tax liability | $(2,780) | (2,397) |", "gold": "$2.8 billion", "scale": "", "leaks": true},
+    {"context": "| Net sales | $113,530 | $118,021 | $118,859 |", "gold": "115,651", "scale": "thousand", "leaks": false},
+    {"context": "Revenue was 115.651 million.", "gold": "115,651", "scale": "thousand", "leaks": true},
+    {"context": "Revenue was 115.7 million.", "gold": "115,651", "scale": "thousand", "leaks": true},
+    {"context": "Revenue was 115.6 million.", "gold": "115,651", "scale": "thousand", "leaks": false},
+    {"context": "Margins rose to 12.46 in 2019.", "gold": "12.5%", "scale": "", "leaks": true},
+    {"context": "As of December 31, 2019.", "gold": "31", "scale": "", "leaks": true},
+    {"context": "| Net earnings | $ 11,54 | $7,209 |", "gold": "54", "scale": "", "leaks": true},
+    {"context": "| Other | 1,452,400 |", "gold": "1,452.4", "scale": "thousand", "leaks": true},
+    {"context": "| Other | 1,452,400 |", "gold": "1,452.4", "scale": "million", "leaks": true},
+    {"context": "| Other | 145.24 |", "gold": "1,452.4", "scale": "million", "leaks": false}
+  ]
+}

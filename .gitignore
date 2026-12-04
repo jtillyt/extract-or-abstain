@@ -1,0 +1,41 @@
+# Run outputs and models: on disk only (runs/ holds test outputs, which never go in git).
+runs/*
+!runs/INDEX.md
+models/*
+!models/README.md
+!models/LICENSE
+!models/NOTICE.md
+# models/LOCAL.md (where the checkpoints are on this machine) stays ignored by models/*
+
+# Data: downloadable or rebuildable; provenance and hashes are committed.
+data/raw/*
+!data/raw/SOURCE.md
+data/processed/*
+!data/processed/manifest.json
+!data/processed/LICENSE
+!data/processed/NOTICE.md
+
+# Third-party papers: not ours to redistribute.
+paper/references/**/*.pdf
+
+# Environments, caches, build output, editor and agent state
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+bin/
+obj/
+.vs/
+.idea/
+.omc/
+*.user
+~$*
+
+# Large outputs anywhere
+*.pt
+*.safetensors
+*.bin
+*.tar
+*.zip
+!release/**/*.zip
