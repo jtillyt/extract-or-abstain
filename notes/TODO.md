@@ -26,15 +26,15 @@ Items to close before anything is published (see `AGENTS.md`).
 - [x] **Manuscript**: `paper/latex/` is the source, edited on Overleaf. It compiles there and the owner checked it
       against the `.docx`; the Overleaf download matched the repository exactly (2026-12-03). The source stays
       public in the repository (decided 2026-12-03; arXiv publishes it anyway, and the paper is not anonymous).
-- [ ] **Release model**: R25 checkpoint-129 (λ3, batch scaling, lr 3e-6, seed 0), chosen by its dev score
-      (best of all runs), not its test score (2026-12-03). Back it up on a second drive. The other checkpoints are kept for now; the
-      cleanup plan is in `models/LOCAL.md`.
+- [x] **Release model**: R25 checkpoint-129 (λ3, batch scaling, lr 3e-6, seed 0), chosen by its dev score
+      (best of all runs), not its test score (2026-12-03). Uploaded to Hugging Face; the weights there match the
+      local SHA-256. The second-drive backup moved to Post-release (owner's OK, 2026-12-04).
 
 ## Release checklist (in order)
 
 Record each posting in `release/` with its date and link.
 
-1. [ ] Close the open items above.
+1. [x] Close the open items above (2026-12-04).
 2. [x] Reserve the URLs, private (2026-12-03): GitHub `jtillyt/extract-or-abstain`; Hugging Face model
        `jtillyt/extract-or-abstain-qwen3.5-4b` and dataset `jtillyt/extract-or-abstain`.
 3. [x] Links to code, model and data (2026-12-03): in the paper (after the abstract), `README.md`, `CITATION.cff`
@@ -64,6 +64,10 @@ Record each posting in `release/` with its date and link.
 
 Moved here with the owner's OK (2026-12-03); these do not block the release.
 
+- [ ] **R25 backup** (deferred 2026-12-04): copy `checkpoint-129.tar` and its `SHA256SUMS` (location in
+      `models/LOCAL.md`) to a second drive and run `sha256sum -c SHA256SUMS` there. Meanwhile copies exist on
+      Hugging Face (hash-checked) and probably on the training machine. Must be done before the checkpoint
+      cleanup in `models/LOCAL.md`, and before the training machine is wiped.
 - [ ] **Venue** (2026-12-04): submit to a peer-reviewed venue (a conference or workshop on OpenReview, or TMLR).
       The OpenReview account is ready. Most are double-blind: make an anonymized copy in the venue's style (no
       name, no links to `jtillyt` repositories), separate from the arXiv version. Check the venue's policy on
