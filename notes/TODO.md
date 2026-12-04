@@ -23,9 +23,9 @@ Items to close before anything is published (see `AGENTS.md`).
       the paper keeps its author byline (2026-12-03).
 - [x] **Run outputs**: `runs/` is not published (decided 2026-12-03); every reported number is in the paper and
       `results/`. It stays on disk and goes only to the LAN copy.
-- [ ] **Manuscript**: moving to LaTeX on Overleaf; `paper/latex/` holds the conversion of the `.docx` (2026-12-03).
-      Upload it to Overleaf, check that it compiles and matches the `.docx`, then treat `paper/latex/` as the source.
-      Before making the repository public, decide whether the paper source goes public too (double-blind venues).
+- [x] **Manuscript**: `paper/latex/` is the source, edited on Overleaf. It compiles there and the owner checked it
+      against the `.docx`; the Overleaf download matched the repository exactly (2026-12-03). The source stays
+      public in the repository (decided 2026-12-03; arXiv publishes it anyway, and the paper is not anonymous).
 - [ ] **Release model**: R25 checkpoint-129 (λ3, batch scaling, lr 3e-6, seed 0), chosen by its dev score
       (best of all runs), not its test score (2026-12-03). Back it up on a second drive. The other checkpoints are kept for now; the
       cleanup plan is in `models/LOCAL.md`.
@@ -35,14 +35,16 @@ Items to close before anything is published (see `AGENTS.md`).
 Record each posting in `release/` with its date and link.
 
 1. [ ] Close the open items above.
-2. [ ] Reserve the URLs, private: GitHub `jtillyt/extract-or-abstain`, Hugging Face model (R25) and dataset
-       (A0/A/D variants) under the Hugging Face user `jtillyt` (create it if needed; if the name is taken, update
-       this line and use the same name everywhere).
-3. [ ] Add a "Code, model and data" line with those links to the paper; add them to `README.md`,
-       `CITATION.cff` (`repository-code`) and the Hugging Face model and dataset cards.
+2. [x] Reserve the URLs, private (2026-12-03): GitHub `jtillyt/extract-or-abstain`; Hugging Face model
+       `jtillyt/extract-or-abstain-qwen3.5-4b` and dataset `jtillyt/extract-or-abstain`.
+3. [x] Links to code, model and data (2026-12-03): in the paper (after the abstract), `README.md`, `CITATION.cff`
+       (`repository-code`) and the Hugging Face cards (sources in `release/huggingface/`).
 4. [ ] Push to GitHub and test a fresh clone (`uv sync`, tests). Upload R25 (extracted safetensors, config, tokenizer,
        model card, `models/LICENSE`, `models/NOTICE.md`) and the dataset (`data/processed/`, card, `NOTICE.md`);
-       check that both download and load.
+       check that both download and load. Done 2026-12-03: fresh clone on Windows passed 154 Python and 87
+       DataBuild tests; dataset loads with `datasets` (splits and counts match `manifest.json`); model weights and
+       tokenizer match the local SHA-256, config and tokenizer load from the Hub. Left: a generation test of the
+       uploaded model on a GPU machine (optional, owner's call).
 5. [ ] Make GitHub and Hugging Face public; post the paper on OpenReview (check the venue makes it publicly
        visible) and send the link to the endorser.
 6. [ ] After the endorsement, submit the same PDF to arXiv.

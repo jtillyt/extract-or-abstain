@@ -12,6 +12,8 @@
 \usepackage{array}
 \usepackage[round]{natbib}
 \usepackage{microtype}
+\usepackage{caption}
+\captionsetup[table]{position=top,skip=8pt}
 \usepackage[hidelinks]{hyperref}
 
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
@@ -26,6 +28,15 @@
 \begin{abstract}
 Extracting critical numeric values from documents in fields such as finance, engineering, and medicine, where an incorrect value can have dire outcomes, requires that the exact value is pulled or nothing at all. When models are trained in a way that only rewards right answers, an incentive is created for the model to guess because there is a greater chance of reward versus not guessing. We asked whether penalizing wrong answers during reinforcement learning could teach a model to abstain from answering at all, instead of guessing. We fine-tuned Qwen3.5-4B with GRPO under a ternary reward (+1 correct, 0 abstaining, \(-\lambda\) wrong) on TAT-QA questions in which we deleted the supporting evidence, making the gold answer NOT STATED, or, as a control for deletion detection, an unrelated span. On the evidence-deleted questions, the wrong-answer rate fell from 0.145 (untrained) to 0.038 (with the penalty). We compared this to supervised fine-tuning and found that we can achieve similar improvements on data that can be labeled for abstention, but it did poorly in training a particular model to avoid questions outside of its ability. Increasing the value of \(\lambda\) from 1 to 3 barely changed the result of the final model. The final 4B model trained using this method matched a tuned 27B model on answerable accuracy while making 2 to 4 times fewer errors.
 \end{abstract}
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+Code: & \url{https://github.com/jtillyt/extract-or-abstain} \\
+Model: & \url{https://huggingface.co/jtillyt/extract-or-abstain-qwen3.5-4b} \\
+Data: & \url{https://huggingface.co/datasets/jtillyt/extract-or-abstain} \\
+\end{tabular}
+\end{center}
 
 \section{Introduction}\label{sec:introduction}
 
