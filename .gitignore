@@ -6,6 +6,8 @@ models/*
 !models/LICENSE
 !models/NOTICE.md
 # models/LOCAL.md (where the checkpoints are on this machine) stays ignored by models/*
+# release/LOCAL.md: which account and email each posting is under (private)
+release/LOCAL.md
 
 # Data: downloadable or rebuildable; provenance and hashes are committed.
 data/raw/*
