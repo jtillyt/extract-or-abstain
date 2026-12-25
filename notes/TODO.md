@@ -54,12 +54,13 @@ Record each posting in `release/` with its date and link.
        `release/` and record the release link and the Zenodo DOI there. Add the DOI to `README.md` and
        `CITATION.cff`. Done 2026-12-04: DOI 10.5281/zenodo.24816647 (all versions 10.5281/zenodo.24816645);
        the archived snapshot holds the same PDF (checked by SHA-256).
-8. [ ] Start the arXiv submission (primary cs.AI, the owner's choice; cross-lists such as cs.CL and cs.LG to be
-       decided at submission) to get an endorsement code. Email the code to the
+8. [ ] Start the arXiv submission (primary cs.CL, cross-lists cs.AI and cs.LG; the owner's choice, 2026-12-24)
+       to get an endorsement code. Email the code to the
        endorser with the release link. arXiv no longer endorses new authors by institutional email alone
        (policy of 2026-01-21), so a personal endorsement from an established author in the category is needed;
        arXiv checks the endorser's eligibility when they use the code.
-9. [ ] After the endorsement, submit the same PDF to arXiv.
+9. [ ] After the endorsement, upload `release/arxiv/extract-or-abstain-arxiv-source.zip` to arXiv (the source of
+       `release/Extract_or_Abstain-v1.0-arxiv.pdf`: v0.9 with one sentence reworded).
 10. [ ] With the arXiv ID: add it to `README.md`, the Hugging Face cards and `preferred-citation` in `CITATION.cff`;
         tag `v1.0` on GitHub (Zenodo archives it as a new version). Record the posting in `release/`.
 
